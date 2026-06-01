@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const skills = {
-  Frontend: ["Angular 2–19+", "React JS", "NgRx", "RxJS", "TypeScript", "Micro Frontends", "Ionic", "HTML5", "CSS3"],
+  Frontend: ["Angular 2–19+", "React JS", "NgRx", "Redux", "RxJS", "TypeScript", "Micro Frontends", "Ionic", "HTML5", "CSS3"],
   Backend: ["Node.js", "Express.js", "RESTful APIs", "Microservices", "JWT Auth", "Redis"],
   Database: ["MongoDB", "Mongoose ODM"],
   "Cloud & DevOps": ["AWS EC2", "Auto-Scaling", "S3", "CI/CD", "Git", "GitHub", "Docker"],
@@ -154,6 +154,7 @@ const tagColors = {
   "React": { bg: "#61dafb", text: "#0a1628" },
   "Node.js": { bg: "#339933", text: "#fff" },
   NgRx: { bg: "#ba2bd2", text: "#fff" },
+  Redux: { bg: "#764abc", text: "#fff" },
   RxJS: { bg: "#b7178c", text: "#fff" },
   MongoDB: { bg: "#47a248", text: "#fff" },
   AWS: { bg: "#ff9900", text: "#0a1628" },
@@ -187,10 +188,11 @@ function Tag({ label }) {
 }
 
 export default function GitHubProfile() {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("experience");
   const [activeSkillTab, setActiveSkillTab] = useState("Frontend");
+  // const tabs = ["overview", "repositories", "experience", "skills"];
 
-  const tabs = ["overview", "repositories", "experience", "skills"];
+  const tabs = ["experience", "skills"];
 
   return (
     <div
@@ -255,7 +257,7 @@ export default function GitHubProfile() {
             </div>
 
             <p style={{ fontSize: 13, color: "#c9d1d9", marginBottom: 16, lineHeight: 1.6 }}>
-              Senior Full Stack Developer with 7.7+ years in MEAN/MERN. Angular specialist, Micro Frontend architect, AI integrator.
+              Senior Full Stack Developer with 7.7+ years in MEAN/MERN. Micro Frontend architect, AI integrator.
             </p>
 
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, color: "#8b949e", fontSize: 13 }}>
@@ -353,7 +355,7 @@ export default function GitHubProfile() {
               {[
                 { label: "Repositories", value: "24" },
                 { label: "Stars", value: "550" },
-                { label: "Commits (2024)", value: "1.2K" },
+                { label: "Commits (2026)", value: "1.2K" },
                 { label: "PRs Merged", value: "340" },
               ].map((s) => (
                 <div
@@ -499,7 +501,7 @@ export default function GitHubProfile() {
             )}
 
             {/* Repositories tab */}
-            {activeTab === "repositories" && (
+            {false && activeTab === "repositories" && (
               <div>
                 <div style={{ marginBottom: 16, color: "#8b949e", fontSize: 13 }}>
                   {repos.length} public repositories
